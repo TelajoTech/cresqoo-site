@@ -443,15 +443,11 @@ section.gallery .wrap{max-width:1120px;padding-left:max(20px,env(safe-area-inset
 /* chi partecipa: griglia fissa, categorie e foto degli incontri, leggibile senza attese */
 .who{padding-bottom:clamp(40px,6vw,72px)}
 .who-sub{margin-top:10px;max-width:40ch;color:var(--soft);font-size:17px;line-height:1.5}
-.who-head{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(20px,5vw,72px);align-items:end}
-.who-head h2{max-width:10ch}
-@media (max-width:860px){.who-head{grid-template-columns:1fr}}
-.who-sub{margin-top:0}
-.wgrid{margin-top:clamp(28px,4vw,44px);display:flex;flex-wrap:wrap;gap:8px}
-.wcell{display:inline-flex;align-items:center;gap:9px;padding:9px 16px 9px 12px;border:1px solid var(--line);border-radius:999px}
-.wcell svg{flex:none;width:18px;height:18px;color:var(--soft)}
-.wcell span{font-family:var(--display);font-weight:500;font-size:16px;line-height:1.1}
-@media (max-width:640px){.wgrid{gap:6px}.wcell{padding:7px 12px 7px 10px;gap:7px}.wcell svg{width:15px;height:15px}.wcell span{font-size:14px}}
+.who-wrap{display:grid;gap:clamp(20px,3vw,32px)}
+.who-line{font-family:var(--display);font-weight:400;font-size:clamp(23px,3.4vw,40px);line-height:1.25;letter-spacing:-.015em;color:rgba(255,255,255,.4);max-width:32ch;text-wrap:pretty}
+.who-line b{font-weight:500;color:var(--white)}
+.who-line .nw{white-space:nowrap}
+.who-sub{margin:0;max-width:44ch}
 
 /* consenso cookie per Meta Pixel: compare solo se il Pixel è configurato */
 .ck{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(20,23,18,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -612,11 +608,11 @@ section.gallery .wrap{max-width:1120px;padding-left:max(20px,env(safe-area-inset
 
 
   <section class="who" aria-labelledby="who-t">
-    <div class="wrap who-head">
+    <div class="wrap who-wrap">
       <h2 id="who-t">Chi può <strong>sedersi</strong>.</h2>
-      <p class="who-sub">Gli incontri sono aperti a titolari, professionisti e a chi lavora in azienda. Ognuno porta la propria esperienza e prende quella degli altri.</p>
+      <p class="who-line">Allo stesso tavolo trovi <b>commercialisti</b> e <b>ristoratori</b>, <b>agenti immobiliari</b> e <b>imprese edili</b>, chi gestisce <b>trasporti</b> e chi vende su <b><span class="nw">e-commerce</span> e marketplace</b>, <b>aziende agricole</b> e <b>di abbigliamento</b>, <b>consulenti</b> e <b>chi lavora in azienda</b>.</p>
+      <p class="who-sub">Settori lontani, stessi problemi. Ognuno porta la propria esperienza e prende quella degli altri.</p>
     </div>
-    <div class="wrap"><div class="wgrid"><div class="wcell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.75" width="14" height="18.5" rx="2"/><rect x="8" y="5.75" width="8" height="3.5" rx=".5"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg><span>Commercialisti</span></div><div class="wcell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.75l8.5 6.75"/><path d="M5.5 9v11.25h13V9"/><circle cx="12" cy="13" r="1.75"/><path d="M12 14.75v3"/></svg><span>Agenti immobiliari</span></div><div class="wcell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.75 5.75a2 2 0 0 1 2-2h8.5a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-3.25 2.5v-2.5h0a2 2 0 0 1-2-2z"/><path d="M16.25 8.75h2a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h0v2.5L15 17.75h-4a2 2 0 0 1-2-2v-.5"/></svg><span>Consulenti</span></div><div class="wcell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v7.5M4.75 3v5.25a2.25 2.25 0 0 0 4.5 0V3M7 10.5V21"/><path d="M17.5 21V3c-2 1.25-3 3.5-3 6.5v4h3"/></svg><span>Ristoratori</span></div><div class="wcell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.75 6.25h11v10.5h-11z"/><path d="M13.75 9.75h3.75l3.75 3.75v3.25h-7.5"/><circle cx="6.75" cy="17.5" r="1.75"/><circle cx="17.25" cy="17.5" r="1.75"/></svg><span>Imprese di trasporto</span></div><div class="wcell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5a1.75 1.75 0 1 1 1.75-1.75c0 .9-.6 1.3-1.15 1.7L12 6.9v1.35"/><path d="M12 8.25 3.25 15.5a1 1 0 0 0 .65 1.75h16.2a1 1 0 0 0 .65-1.75z"/></svg><span>Aziende di abbigliamento</span></div><div class="wcell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9.5"/><path d="M12 11.5C12 7 9.25 4.25 4.5 4.25c0 4.75 2.75 7.25 7.5 7.25z"/><path d="M12 15c0-4 2.5-6.5 7.5-6.5 0 4-2.75 6.5-7.5 6.5z"/></svg><span>Aziende agricole</span></div><div class="wcell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.25" y="5.25" width="17.5" height="14" rx="1"/><path d="M3.25 9.75h17.5M3.25 14.25h17.5M9 5.25v4.5M15 5.25v4.5M12 9.75v4.5M6 9.75v4.5M18 9.75v4.5M9 14.25v5M15 14.25v5"/></svg><span>Imprese edili</span></div><div class="wcell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.25 7.75h13.5l-1 12.5H6.25z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg><span>E-commerce e marketplace</span></div><div class="wcell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="M8.5 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5v2M3 12.5h18M10.5 12.5v1.5h3v-1.5"/></svg><span>Chi lavora in azienda</span></div></div></div></div>
   </section>
 
   <section class="gallery" aria-label="Foto degli incontri">
@@ -875,7 +871,7 @@ section.gallery .wrap{max-width:1120px;padding-left:max(20px,env(safe-area-inset
   /* animazioni: solo per elementi sotto la piega al caricamento; senza JS tutto resta visibile */
   (function(){
     var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var sel='.question .wrap > *, .vtitle, .voice, .vbox, .numpair, .who-head > *, .wcell, .trip figure, .tv-head > *, .tv-card, .faq-grid > *, .closing .wrap > *, .logos-label';
+    var sel='.question .wrap > *, .vtitle, .voice, .vbox, .numpair, .who-wrap > *, .trip figure, .tv-head > *, .tv-card, .faq-grid > *, .closing .wrap > *, .logos-label';
     var els=[].slice.call(document.querySelectorAll(sel));
     function count(el){var n=+el.getAttribute('data-count'),t0=null;if(reduce){return}
       function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)}
