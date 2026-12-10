@@ -547,6 +547,57 @@ section.gallery .wrap{max-width:1120px;padding-left:max(20px,env(safe-area-inset
 
 
 
+<style id="design-pass">
+/* Rifinitura generale: profondità con sfumature morbide, grana leggera, una banda chiara che spezza il ritmo, pallino sage come segno del brand */
+:root{--deep:#1c2019;--sage:#b7c09f;--olive-2:#495143;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body{background:var(--deep)}
+.question,.video-sec,.tavolo,.faq-sec,.closing,.logos-sec{position:relative;isolation:isolate}
+.question::after,.video-sec::after,.tavolo::after,.faq-sec::after,.closing::after{content:"";position:absolute;inset:0;background-image:var(--grain);background-size:180px;opacity:.05;pointer-events:none;z-index:-1}
+/* segno del brand: il pallino */
+.eyebrow::before,.tv-group::before,.logos-label::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sage);margin-right:10px;vertical-align:.12em;flex:none}
+.tv-group::before{margin-right:0}
+/* pulsanti */
+.btn{box-shadow:inset 0 -1px 0 rgba(0,0,0,.12)}
+.btn:hover{background:#eef1e6;border-color:#eef1e6}
+.btn.small{box-shadow:none}
+/* loghi */
+.logos-sec{background:var(--deep);border-color:rgba(255,255,255,.06)}
+/* domanda */
+.question{background:radial-gradient(120% 90% at 88% 0%,#56604e 0%,rgba(86,96,78,0) 55%),linear-gradient(165deg,#434a3d 0%,#363c31 100%)}
+.question .lines{opacity:.35}
+/* video e voci */
+.video-sec{background:radial-gradient(42% 55% at 80% 50%,rgba(183,192,159,.13),rgba(183,192,159,0) 70%),linear-gradient(180deg,var(--deep) 0%,#232820 100%)}
+.voice blockquote::before{color:var(--sage)}
+/* numeri */
+.bignum{background:linear-gradient(180deg,#fff 30%,#d9dfc9 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* chi può sedersi: unica banda chiara della pagina */
+.who{background:var(--paper);color:var(--ink);padding-bottom:clamp(36px,5vw,56px)}
+.who h2{color:var(--ink)}
+.who-line{color:rgba(35,39,32,.42)}
+.who-line b{color:var(--ink)}
+.who-sub{color:var(--ink-soft)}
+.gallery{background:linear-gradient(180deg,var(--paper) 0%,var(--paper) 55%,var(--deep) 55%,var(--deep) 100%);padding-block:0}
+.gallery .wrap{max-width:1120px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.trip figure{border-radius:16px;box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
+.trip figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%);pointer-events:none}
+.trip figcaption{z-index:1;left:16px;bottom:14px;font-family:var(--display);font-size:14px}
+@media (max-width:640px){.trip{gap:8px}.trip figure{border-radius:12px}.gallery{background:linear-gradient(180deg,var(--paper) 0%,var(--paper) 26%,var(--deep) 26%,var(--deep) 100%)}}
+/* al tavolo */
+.tavolo{background:radial-gradient(60% 45% at 8% 0%,rgba(73,81,67,.55),rgba(73,81,67,0) 70%),radial-gradient(50% 40% at 100% 100%,rgba(183,192,159,.07),rgba(183,192,159,0) 70%),var(--deep)}
+.tv-card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+@media (min-width:641px){.tv-card:nth-child(even):not(.tv-todo){background:linear-gradient(160deg,#4a5244 0%,#383e33 100%)}}
+@media (max-width:640px){.tv-card:nth-child(4n+2):not(.tv-todo),.tv-card:nth-child(4n+3):not(.tv-todo){background:linear-gradient(160deg,#4a5244 0%,#383e33 100%)}}
+.tv-card:not(.tv-todo){box-shadow:0 24px 48px -28px rgba(0,0,0,.7)}
+@media (hover:hover){.tv-card:not(.tv-todo):hover{transform:translateY(-3px)}}
+/* domande frequenti */
+.faq-sec{background:linear-gradient(180deg,#3f463a 0%,#343a30 100%)}
+summary::after{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:linear-gradient(var(--white),var(--white)) center/12px 1.5px no-repeat,linear-gradient(var(--white),var(--white)) center/1.5px 12px no-repeat}
+summary:hover::after{border-color:rgba(255,255,255,.5)}
+/* chiusura */
+.closing{background:radial-gradient(38% 70% at 16% 50%,rgba(183,192,159,.16),rgba(183,192,159,0) 70%),var(--deep)}
+.closing-c{background:linear-gradient(160deg,#ffffff 20%,#c9d1b3 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer{background:var(--deep)}
+</style>
 <header>
   <div class="wrap">
     <a class="logo" href="#top">cresqoo</a>
@@ -640,7 +691,7 @@ section.gallery .wrap{max-width:1120px;padding-left:max(20px,env(safe-area-inset
     </div>
   </section>
 
-  <section>
+  <section class="faq-sec">
     <div class="wrap faq-grid">
       <h2>Prima di <strong>candidarti</strong>.</h2>
       <div class="faq">
