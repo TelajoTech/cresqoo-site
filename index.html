@@ -33,16 +33,18 @@
 .tv-grid+.tv-group{margin-top:clamp(36px,5vw,56px)}
 .tv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .tv-card{background:var(--olive-dark);border:1px solid var(--faint);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:18px;min-width:0}
-.tv-top{display:flex;gap:14px;align-items:center;min-width:0}
+.tv-top{min-width:0}
 .tv-ini-unused{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:.02em}
-.tv-card h3{font-size:20px;line-height:1.15;font-weight:600}
+.tv-card h3{font-size:21px;line-height:1.15;font-weight:600}
 .tv-role{color:var(--soft);font-size:14px;line-height:1.35;margin-top:3px}
-.tv-ask{font-size:15px;line-height:1.5;padding-top:16px;border-top:1px solid var(--faint)}
-.tv-ask span{display:block;font-family:var(--display);font-weight:500;font-size:13px;color:var(--soft);margin-bottom:4px}
+.tv-role span{display:block;color:rgba(255,255,255,.55)}
+.tv-bio{font-size:15px;line-height:1.55;padding-top:16px;border-top:1px solid var(--faint)}
+.tv-sk{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.tv-sk li{font-size:12.5px;line-height:1.2;padding:6px 10px;border-radius:999px;border:1px solid var(--line);color:var(--white)}
 .tv-ig{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);text-decoration:none;width:fit-content}
 .tv-ig svg{width:18px;height:18px}
 .tv-ig:hover{color:var(--white)}
-@media (min-width:1000px){.tv-f{grid-template-columns:repeat(5,1fr)}.tv-f .tv-card{padding:20px 18px}.tv-f h3{font-size:18px}.tv-f .tv-ask{font-size:14px}}
+@media (min-width:1000px){.tv-f{grid-template-columns:repeat(6,1fr)}.tv-f .tv-card{grid-column:span 2}.tv-f .tv-card:nth-child(4){grid-column:2 / span 2}}
 @media (min-width:860px){.tv-s{grid-template-columns:repeat(3,1fr)}}
 .tv-todo{border-style:dashed}
 .tv-todo .tv-role{font-style:italic}
@@ -404,12 +406,20 @@ section.gallery .wrap{max-width:1120px;padding-left:max(20px,env(safe-area-inset
 @media (max-width:640px){.wgrid{grid-template-columns:1fr}.wcell{gap:14px;padding-block:14px}.wcell svg{width:22px;height:22px}.wcell span{font-size:19px}}
 
 /* consenso cookie per Meta Pixel: compare solo se il Pixel è configurato */
-.ck{position:fixed;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;max-width:520px;margin-left:auto;background:rgba(35,39,32,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px 18px 16px;display:grid;gap:14px;font-size:14px;line-height:1.5;color:var(--soft)}
-.ck b{color:var(--white);font-weight:500}
-.ck-row{display:flex;gap:10px;justify-content:flex-end}
-.ck button{font:inherit;font-weight:500;border-radius:999px;padding:9px 18px;cursor:pointer;border:1px solid rgba(255,255,255,.3);background:transparent;color:var(--white)}
-.ck button.ok{background:var(--white);color:var(--ink);border-color:var(--white)}
-@media (max-width:760px){.ck{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+.ck{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(20,23,18,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ck-box{position:relative;width:100%;max-width:480px;max-height:100%;overflow:auto;background:var(--olive);border:1px solid var(--faint);border-radius:22px;padding:clamp(28px,5vw,40px);display:grid;gap:18px;color:var(--soft);font-size:15px;line-height:1.55;text-align:center;justify-items:center}
+.ck-c{font-family:var(--display);font-weight:500;font-size:64px;line-height:.8;color:var(--white)}
+.ck h2{font-size:clamp(26px,4vw,32px);line-height:1.1;color:var(--white);max-width:14ch}
+.ck-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:transparent;border:1px solid var(--line);color:var(--white);cursor:pointer}
+.ck-act{display:grid;gap:10px;width:100%;margin-top:4px}
+.ck-ok{font-family:var(--display);font-weight:600;font-size:17px;padding:17px 24px;border-radius:999px;background:var(--white);color:var(--ink);border:0;cursor:pointer;width:100%}
+.ck-more{font:inherit;font-weight:500;font-size:15px;padding:10px;background:transparent;border:0;color:var(--white);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.ck-note{font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.6);max-width:40ch}
+.ck-note a{color:inherit}
+.ck-pref{display:grid;gap:8px;width:100%;text-align:left}
+.ck-opt{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border:1px solid var(--faint);border-radius:14px;font-size:13.5px;line-height:1.45;cursor:pointer}
+.ck-opt b{display:block;color:var(--white);font-weight:500;font-size:15px}
+.ck-opt input{flex:none;width:20px;height:20px;accent-color:#fff}
 </style><style>
 .hero .wrap{gap:20px}
 .hero h1{max-width:11ch}
@@ -577,12 +587,12 @@ section.gallery .wrap{max-width:1120px;padding-left:max(20px,env(safe-area-inset
     <div class="wrap">
       <div class="tv-head">
         <h2 id="tv-t">Chi trovi <strong>al tavolo</strong>.</h2>
-        <p class="tv-sub">Le persone che oggi fanno parte di cresqoo. Per ognuna, il problema per cui vale la pena parlarle.</p>
+        <p class="tv-sub">Le persone che oggi fanno parte di cresqoo: cosa fanno, da dove vengono e cosa portano al tavolo.</p>
       </div>
       <p class="tv-group">Fondatori</p>
-      <div class="tv-grid tv-f"><article class="tv-card"><div class="tv-top"><div><h3>Carmine Giordano</h3><p class="tv-role">Fondatore di Telajo</p></div></div><p class="tv-ask"><span>Parlagli di</span>un'azienda che lavora bene ma non riesce a comunicarlo, online e offline.</p></article><article class="tv-card"><div class="tv-top"><div><h3>Pasquale Mannara</h3><p class="tv-role">Commercialista</p></div></div><p class="tv-ask"><span>Parlagli di</span>conti, tasse e scelte fiscali da chiarire prima di fare il passo.</p><a class="tv-ig" href="https://www.instagram.com/pako_man/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg><span>@pako_man</span></a></article><article class="tv-card"><div class="tv-top"><div><h3>Matteo Iannone</h3><p class="tv-role">Mi Trade, consulente Amazon</p></div></div><p class="tv-ask"><span>Parlagli di</span>vendere su Amazon e sui marketplace senza bruciare margini.</p></article><article class="tv-card tv-todo"><div class="tv-top"><div><h3>Pasquale Sassone</h3><p class="tv-role">Profilo in arrivo</p></div></div></article><article class="tv-card"><div class="tv-top"><div><h3>Pasquale Granato</h3><p class="tv-role">Granato &amp; Dolgetta, trasporti e logistica</p></div></div><p class="tv-ask"><span>Parlagli di</span>spedizioni, flotte e organizzazione del lavoro di ogni giorno.</p></article></div>
+      <div class="tv-grid tv-f"><article class="tv-card"><div class="tv-top"><h3>Carmine Giordano</h3><p class="tv-role">Fondatore<span>Telajo</span></p></div><p class="tv-bio">Guida uno studio che costruisce comunicazione, brand e vendite online per le aziende.</p><ul class="tv-sk" aria-label="Competenze"><li>Strategia di brand</li><li>Marketing digitale</li><li>Advertising</li><li>E-commerce</li></ul></article><article class="tv-card"><div class="tv-top"><h3>Pasquale Mannara</h3><p class="tv-role">Commercialista</p></div><p class="tv-bio">Segue la parte fiscale e contabile di imprese e professionisti.</p><ul class="tv-sk" aria-label="Competenze"><li>Fiscalità d'impresa</li><li>Contabilità</li><li>Adempimenti fiscali</li></ul><a class="tv-ig" href="https://www.instagram.com/pako_man/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg><span>@pako_man</span></a></article><article class="tv-card"><div class="tv-top"><h3>Matteo Iannone</h3><p class="tv-role">Fondatore<span>Mi Trade</span></p></div><p class="tv-bio">Imprenditore e consulente Amazon, vende all'ingrosso online articoli per la casa.</p><ul class="tv-sk" aria-label="Competenze"><li>Amazon</li><li>Marketplace</li><li>Ingrosso online</li></ul></article><article class="tv-card tv-todo"><div class="tv-top"><h3>Pasquale Sassone</h3><p class="tv-role">Profilo in arrivo</p></div></article><article class="tv-card"><div class="tv-top"><h3>Pasquale Granato</h3><p class="tv-role">Socio<span>Granato &amp; Dolgetta</span></p></div><p class="tv-bio">Laureato in economia, è cresciuto sul campo tra officina, piazzale, furgone e magazzino. Oggi coordina flotta, autisti e attività quotidiane di un'azienda di trasporti attiva da oltre 60 anni.</p><ul class="tv-sk" aria-label="Competenze"><li>Logistica</li><li>Gestione flotta</li><li>Coordinamento autisti</li><li>Organizzazione operativa</li></ul></article></div>
       <p class="tv-group">Soci</p>
-      <div class="tv-grid tv-s"><article class="tv-card"><div class="tv-top"><div><h3>Antonio Santonicola</h3><p class="tv-role">Consulente HR</p></div></div><p class="tv-ask"><span>Parlagli di</span>chi va in pensione senza lasciare il mestiere a nessuno, e i nuovi assunti che ci mettono troppo a diventare operativi.</p></article><article class="tv-card"><div class="tv-top"><div><h3>Francesco De Prisco</h3><p class="tv-role">Impianti elettrici ed edilizia</p></div></div><p class="tv-ask"><span>Parlagli di</span>quadri e impianti elettrici industriali, e ragazzi da formare sul campo.</p></article><article class="tv-card"><div class="tv-top"><div><h3>Antonio Salierno</h3><p class="tv-role">Ingegnere, consulenza finanziaria</p></div></div><p class="tv-ask"><span>Parlagli di</span>un progetto da mettere alla prova prima di investirci, e la finanza agevolata.</p></article><article class="tv-card"><div class="tv-top"><div><h3>Salvatore Peluso</h3><p class="tv-role">Agente immobiliare</p></div></div><p class="tv-ask"><span>Parlagli di</span>il locale o il capannone che ti sta stretto, e come vendere meglio.</p></article><article class="tv-card"><div class="tv-top"><div><h3>Carlo Martingano</h3><p class="tv-role">Fotografo</p></div></div><p class="tv-ask"><span>Parlagli di</span>foto di prodotti, cantieri ed eventi, e l'archivio visivo della tua azienda.</p></article><article class="tv-card"><div class="tv-top"><div><h3>Danilo Bruno</h3><p class="tv-role">Business e formazione</p></div></div><p class="tv-ask"><span>Parlagli di</span>aprire o gestire un locale, e partire con un'attività senza esperienza alle spalle.</p></article></div>
+      <div class="tv-grid tv-s"><article class="tv-card"><div class="tv-top"><h3>Antonio Santonicola</h3><p class="tv-role">Consulente HR</p></div><p class="tv-bio">Dopo l'esperienza a Milano e nella formazione aziendale, aiuta le imprese a gestire e far crescere il personale.</p><ul class="tv-sk" aria-label="Competenze"><li>Gestione del personale</li><li>Formazione aziendale</li><li>Passaggio di competenze</li><li>Inserimento dei nuovi assunti</li></ul></article><article class="tv-card"><div class="tv-top"><h3>Francesco De Prisco</h3><p class="tv-role">Impianti elettrici ed edilizia<span>Azienda di famiglia</span></p></div><p class="tv-bio">Lavora nell'azienda di famiglia, con trent'anni di esperienza nel settore elettrico ed edile alle spalle.</p><ul class="tv-sk" aria-label="Competenze"><li>Quadri elettrici industriali</li><li>Impianti elettrici</li><li>Edilizia</li><li>Formazione tecnica</li></ul></article><article class="tv-card"><div class="tv-top"><h3>Antonio Salierno</h3><p class="tv-role">Ingegnere gestionale<span>Consulente finanziario</span></p></div><p class="tv-bio">Analizza progetti e investimenti e ne individua i punti deboli prima che costino. Sta avviando una startup di project innovation.</p><ul class="tv-sk" aria-label="Competenze"><li>Finanza agevolata</li><li>Investimenti</li><li>Analisi di progetto</li><li>Spirito critico</li></ul></article><article class="tv-card"><div class="tv-top"><h3>Salvatore Peluso</h3><p class="tv-role">Agente immobiliare</p></div><p class="tv-bio">Vende da quando aveva 14 anni e ha organizzato eventi con migliaia di persone. Oggi segue immobili residenziali, commerciali e industriali.</p><ul class="tv-sk" aria-label="Competenze"><li>Compravendite</li><li>Locazioni commerciali</li><li>Capannoni e locali</li><li>Tecniche di vendita</li></ul></article><article class="tv-card"><div class="tv-top"><h3>Carlo Martingano</h3><p class="tv-role">Fotografo</p></div><p class="tv-bio">Fotografo freelance dal 2017, segue il servizio dal primo contatto alla consegna.</p><ul class="tv-sk" aria-label="Competenze"><li>Fotografia di eventi</li><li>Still life di prodotto</li><li>Documentazione aziendale</li><li>Regia di talk e interviste</li></ul></article><article class="tv-card"><div class="tv-top"><h3>Danilo Bruno</h3><p class="tv-role">Imprenditore<span>Ospitalità</span></p></div><p class="tv-bio">Diciotto anni tra finanza, ospitalità, costruzioni e vendita. Gestisce due bar e vuole formare chi inizia.</p><ul class="tv-sk" aria-label="Competenze"><li>Gestione d'impresa</li><li>Ospitalità</li><li>Vendita</li><li>Formazione</li><li>Sensibilità</li></ul></article></div>
     </div>
   </section>
 
@@ -635,12 +645,29 @@ section.gallery .wrap{max-width:1120px;padding-left:max(20px,env(safe-area-inset
   </div>
 </main>
 
-<div class="ck" id="ck" hidden role="dialog" aria-label="Cookie"><div><b>Cookie di misurazione.</b> Usiamo il Pixel di Meta per capire quante persone arrivano dalle inserzioni e si candidano. Lo attiviamo solo se accetti.</div><div class="ck-row"><button type="button" id="ck-no">Rifiuta</button><button type="button" class="ok" id="ck-ok">Accetta</button></div></div>
+<div class="ck" id="ck" hidden role="dialog" aria-modal="true" aria-labelledby="ck-t">
+  <div class="ck-box">
+    <button type="button" class="ck-x" id="ck-no" aria-label="Chiudi e continua senza cookie di misurazione"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <span class="ck-c" aria-hidden="true">c</span>
+    <h2 id="ck-t">Un biscotto prima di <strong>sederti</strong>?</h2>
+    <p>Usiamo un solo cookie di misurazione, il Pixel di Meta. Ci dice quante persone arrivano dalle nostre inserzioni e quante si candidano, così sappiamo dove trovare chi vale la pena far sedere al tavolo.</p>
+    <div class="ck-pref" id="ck-pref" hidden>
+      <label class="ck-opt"><span><b>Tecnici</b>Servono al funzionamento del sito. Sempre attivi.</span><input type="checkbox" checked disabled></label>
+      <label class="ck-opt"><span><b>Misurazione</b>Pixel di Meta, per misurare inserzioni e candidature.</span><input type="checkbox" id="ck-meas"></label>
+    </div>
+    <div class="ck-act">
+      <button type="button" class="ck-ok" id="ck-ok">Accetta</button>
+      <button type="button" class="ck-more" id="ck-more">Preferenze</button>
+      <button type="button" class="ck-ok" id="ck-save" hidden>Salva le scelte</button>
+    </div>
+    <p class="ck-note">Chiudendo con la X continui senza cookie di misurazione. Puoi cambiare idea quando vuoi dal link Cookie in fondo alla pagina. Dettagli nell'<a href="#privacy" data-close>informativa privacy</a>.</p>
+  </div>
+</div>
 <footer>
   <div class="wrap">
     <div class="foot-top">
       <span><b class="foot-logo">cresqoo</b> provincia di Salerno</span>
-      <nav><a href="https://www.instagram.com/cresqoo/" target="_blank" rel="noopener">Instagram</a><a href="#privacy">Privacy</a></nav>
+      <nav><a href="https://www.instagram.com/cresqoo/" target="_blank" rel="noopener">Instagram</a><a href="#privacy">Privacy</a><a href="#" id="ck-open">Cookie</a></nav>
     </div>
     <a class="with" href="https://withtelajo.com/" target="_blank" rel="noopener" aria-label="with Telajo, apri il sito di Telajo"><span>with</span><img src="assets/telajo.svg" alt="Telajo" width="96" height="26"></a>
   </div>
@@ -740,10 +767,17 @@ section.gallery .wrap{max-width:1120px;padding-left:max(20px,env(safe-area-inset
     try{v=localStorage.getItem(KEY)}catch(e){}
     function load(){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
       fbq('init',PIXEL_ID);fbq('track','PageView');window.cq=function(ev,custom){custom?fbq('trackCustom',ev):fbq('track',ev)}}
-    function set(x){try{localStorage.setItem(KEY,x)}catch(e){}ck.hidden=true;if(x==='yes')load()}
-    if(v==='yes')load();else if(v!=='no'){ck.hidden=false}
-    document.getElementById('ck-ok').addEventListener('click',function(){set('yes')});
-    document.getElementById('ck-no').addEventListener('click',function(){set('no')});})();
+    var $=function(i){return document.getElementById(i)};
+    function open(){$('ck-meas').checked=(v==='yes');ck.hidden=false;document.body.classList.add('lock');$('ck-ok').focus()}
+    function set(x){v=x;try{localStorage.setItem(KEY,x)}catch(e){}ck.hidden=true;document.body.classList.remove('lock');$('ck-pref').hidden=true;$('ck-save').hidden=true;$('ck-more').hidden=false;$('ck-ok').hidden=false;if(x==='yes')load()}
+    if(v==='yes')load();else if(v!=='no'){open()}
+    $('ck-ok').addEventListener('click',function(){set('yes')});
+    $('ck-no').addEventListener('click',function(){set('no')});
+    $('ck-more').addEventListener('click',function(){$('ck-pref').hidden=false;$('ck-save').hidden=false;$('ck-more').hidden=true;$('ck-ok').hidden=true});
+    $('ck-save').addEventListener('click',function(){set($('ck-meas').checked?'yes':'no')});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ck.hidden)set('no')});
+    var fl=$('ck-open');if(fl)fl.addEventListener('click',function(e){e.preventDefault();open()});
+    ck.querySelector('[data-close]').addEventListener('click',function(){ck.hidden=true;document.body.classList.remove('lock')});})();
   var WA_NUMBER='393459831910';
   var sheet=document.getElementById('sheet'),form=document.getElementById('apply'),err=document.getElementById('f-err');
   var steps=[].slice.call(form.querySelectorAll('.step')),bars=[].slice.call(form.querySelectorAll('.progress i'));
