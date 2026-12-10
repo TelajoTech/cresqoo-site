@@ -596,6 +596,15 @@ summary:hover::after{border-color:rgba(255,255,255,.5)}
 /* chiusura */
 .closing{background:radial-gradient(38% 70% at 16% 50%,rgba(183,192,159,.16),rgba(183,192,159,0) 70%),var(--deep)}
 .closing-c{background:linear-gradient(160deg,#ffffff 20%,#c9d1b3 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* voci dei partecipanti: card evidenti */
+.video-sec .voices.side{gap:12px;max-width:480px}
+.video-sec .voice{position:relative;padding:22px 24px 20px;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.09);box-shadow:0 24px 48px -30px rgba(0,0,0,.8);gap:14px}
+.video-sec .voice blockquote{padding-left:0;font-size:clamp(19px,1.7vw,22px);line-height:1.3;color:var(--white)}
+.video-sec .voice blockquote::before{content:"\201C";position:static;display:block;font-size:52px;line-height:.6;height:22px;color:var(--sage);margin-bottom:6px}
+.video-sec .voice figcaption{padding-left:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+.video-sec .voice figcaption b{font-family:var(--display);font-weight:600;font-size:15px}
+.video-sec .voice:nth-child(2){margin-left:clamp(0px,3vw,36px)}
+@media (max-width:640px){.video-sec .voice{padding:18px 18px 16px}.video-sec .voice:nth-child(2){margin-left:0}}
 footer{background:var(--deep)}
 </style>
 <header>
