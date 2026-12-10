@@ -23,7 +23,30 @@
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="canonical" href="https://cresqoo.com/">
-<style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}.tavolo{background:var(--olive)}
+.tv-head{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(20px,5vw,72px);align-items:end;margin-bottom:clamp(36px,5vw,56px)}
+.tv-head h2{max-width:10ch}
+.tv-sub{color:var(--soft);max-width:46ch;font-size:17px}
+@media (max-width:860px){.tv-head{grid-template-columns:1fr}}
+.tv-group{font-family:var(--display);font-weight:500;font-size:15px;color:var(--soft);display:flex;align-items:center;gap:14px;margin:0 0 16px}
+.tv-group::after{content:"";flex:1;height:1px;background:var(--line)}
+.tv-grid+.tv-group{margin-top:clamp(36px,5vw,56px)}
+.tv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tv-card{background:var(--olive-dark);border:1px solid var(--faint);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.tv-top{display:flex;gap:14px;align-items:center;min-width:0}
+.tv-ini-unused{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:.02em}
+.tv-card h3{font-size:20px;line-height:1.15;font-weight:600}
+.tv-role{color:var(--soft);font-size:14px;line-height:1.35;margin-top:3px}
+.tv-ask{font-size:15px;line-height:1.5;padding-top:16px;border-top:1px solid var(--faint)}
+.tv-ask span{display:block;font-family:var(--display);font-weight:500;font-size:13px;color:var(--soft);margin-bottom:4px}
+.tv-ig{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);text-decoration:none;width:fit-content}
+.tv-ig svg{width:18px;height:18px}
+.tv-ig:hover{color:var(--white)}
+@media (min-width:1000px){.tv-f{grid-template-columns:repeat(5,1fr)}.tv-f .tv-card{padding:20px 18px}.tv-f h3{font-size:18px}.tv-f .tv-ask{font-size:14px}}
+@media (min-width:860px){.tv-s{grid-template-columns:repeat(3,1fr)}}
+.tv-todo{border-style:dashed}
+.tv-todo .tv-role{font-style:italic}
+</style>
 <!-- META PIXEL: incollare qui il codice base quando è disponibile l'ID -->
 </head>
 <body>
@@ -550,20 +573,18 @@ section.gallery .wrap{max-width:1120px;padding-left:max(20px,env(safe-area-inset
 
 
 
-<!-- SOCI: sezione nascosta finché non arrivano foto e frasi
-  <section style="background:var(- -olive)">
+  <section class="tavolo" id="tavolo" aria-labelledby="tv-t">
     <div class="wrap">
-      <p class="eyebrow">Chi lo organizza</p>
-      <div class="team">
-        <div class="member"><div class="ph" aria-hidden="true">C</div><h3>Carmine Giordano</h3><span>Fondatore di Telajo</span></div>
-        <div class="member"><div class="ph" aria-hidden="true">C</div><h3>Pasquale Mannara</h3><span>Commercialista</span></div>
-        <div class="member"><div class="ph" aria-hidden="true">C</div><h3>Matteo Iannone</h3><span><mark>in arrivo</mark></span></div>
-        <div class="member"><div class="ph" aria-hidden="true">C</div><h3>Pasquale Sassone</h3><span><mark>in arrivo</mark></span></div>
-        <div class="member"><div class="ph" aria-hidden="true">C</div><h3>Pasquale Granato</h3><span><mark>in arrivo</mark></span></div>
+      <div class="tv-head">
+        <h2 id="tv-t">Chi trovi <strong>al tavolo</strong>.</h2>
+        <p class="tv-sub">Le persone che oggi fanno parte di cresqoo. Per ognuna, il problema per cui vale la pena parlarle.</p>
       </div>
+      <p class="tv-group">Fondatori</p>
+      <div class="tv-grid tv-f"><article class="tv-card"><div class="tv-top"><div><h3>Carmine Giordano</h3><p class="tv-role">Fondatore di Telajo</p></div></div><p class="tv-ask"><span>Parlagli di</span>un'azienda che lavora bene ma non riesce a comunicarlo, online e offline.</p></article><article class="tv-card"><div class="tv-top"><div><h3>Pasquale Mannara</h3><p class="tv-role">Commercialista</p></div></div><p class="tv-ask"><span>Parlagli di</span>conti, tasse e scelte fiscali da chiarire prima di fare il passo.</p><a class="tv-ig" href="https://www.instagram.com/pako_man/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg><span>@pako_man</span></a></article><article class="tv-card"><div class="tv-top"><div><h3>Matteo Iannone</h3><p class="tv-role">Mi Trade, consulente Amazon</p></div></div><p class="tv-ask"><span>Parlagli di</span>vendere su Amazon e sui marketplace senza bruciare margini.</p></article><article class="tv-card tv-todo"><div class="tv-top"><div><h3>Pasquale Sassone</h3><p class="tv-role">Profilo in arrivo</p></div></div></article><article class="tv-card"><div class="tv-top"><div><h3>Pasquale Granato</h3><p class="tv-role">Granato &amp; Dolgetta, trasporti e logistica</p></div></div><p class="tv-ask"><span>Parlagli di</span>spedizioni, flotte e organizzazione del lavoro di ogni giorno.</p></article></div>
+      <p class="tv-group">Soci</p>
+      <div class="tv-grid tv-s"><article class="tv-card"><div class="tv-top"><div><h3>Antonio Santonicola</h3><p class="tv-role">Consulente HR</p></div></div><p class="tv-ask"><span>Parlagli di</span>chi va in pensione senza lasciare il mestiere a nessuno, e i nuovi assunti che ci mettono troppo a diventare operativi.</p></article><article class="tv-card"><div class="tv-top"><div><h3>Francesco De Prisco</h3><p class="tv-role">Impianti elettrici ed edilizia</p></div></div><p class="tv-ask"><span>Parlagli di</span>quadri e impianti elettrici industriali, e ragazzi da formare sul campo.</p></article><article class="tv-card"><div class="tv-top"><div><h3>Antonio Salierno</h3><p class="tv-role">Ingegnere, consulenza finanziaria</p></div></div><p class="tv-ask"><span>Parlagli di</span>un progetto da mettere alla prova prima di investirci, e la finanza agevolata.</p></article><article class="tv-card"><div class="tv-top"><div><h3>Salvatore Peluso</h3><p class="tv-role">Agente immobiliare</p></div></div><p class="tv-ask"><span>Parlagli di</span>il locale o il capannone che ti sta stretto, e come vendere meglio.</p></article><article class="tv-card"><div class="tv-top"><div><h3>Carlo Martingano</h3><p class="tv-role">Fotografo</p></div></div><p class="tv-ask"><span>Parlagli di</span>foto di prodotti, cantieri ed eventi, e l'archivio visivo della tua azienda.</p></article><article class="tv-card"><div class="tv-top"><div><h3>Danilo Bruno</h3><p class="tv-role">Business e formazione</p></div></div><p class="tv-ask"><span>Parlagli di</span>aprire o gestire un locale, e partire con un'attività senza esperienza alle spalle.</p></article></div>
     </div>
   </section>
--->
 
   <section>
     <div class="wrap faq-grid">
@@ -771,7 +792,7 @@ section.gallery .wrap{max-width:1120px;padding-left:max(20px,env(safe-area-inset
   /* animazioni: solo per elementi sotto la piega al caricamento; senza JS tutto resta visibile */
   (function(){
     var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var sel='.question .wrap > *, .vtitle, .voice, .vbox, .numpair, .who-head > *, .wcell, .trip figure, .faq-grid > *, .closing .wrap > *, .logos-label';
+    var sel='.question .wrap > *, .vtitle, .voice, .vbox, .numpair, .who-head > *, .wcell, .trip figure, .tv-head > *, .tv-card, .faq-grid > *, .closing .wrap > *, .logos-label';
     var els=[].slice.call(document.querySelectorAll(sel));
     function count(el){var n=+el.getAttribute('data-count'),t0=null;if(reduce){return}
       function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)}
